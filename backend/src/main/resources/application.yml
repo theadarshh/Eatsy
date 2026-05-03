@@ -1,0 +1,47 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/eatsy_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+    default-property-inclusion: non_null
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# JWT Configuration
+jwt:
+  secret: EatsySecretKey2024EatsySecretKey2024EatsySecretKey2024EatsySecretKey2024
+  expiration: 86400000
+
+# Razorpay Configuration (replace with real keys)
+razorpay:
+  key-id: rzp_test_YOUR_KEY_ID
+  key-secret: YOUR_KEY_SECRET
+
+logging:
+  level:
+    com.eatsy: DEBUG
+    org.springframework.security: WARN
